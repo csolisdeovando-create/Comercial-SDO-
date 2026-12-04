@@ -1831,3 +1831,15 @@ test('correos caídos: el panel avisa, «pedir confirmación» no queda marcado 
   assert.doesNotMatch(panel, /Los correos no están saliendo/);
   assert.strictEqual(enviarOriginal, undefined);
 });
+
+test('filtro «Aprobado (esperando agenda)»: muestra el botón para recordar a todos', async (t) => {
+  const ctx = await preparar();
+  t.after(() => ctx.server.close());
+  const h = { authorization: `Basic ${Buffer.from('admin:clave').toString('base64')}`, origin: ctx.url };
+  ctx.db.crearLead({ telefono: '56900000101', nombre: 'Uno', email: 'uno@example.com', estado: 'aprobado' });
+  ctx.db.crearLead({ telefono: '56900000102', nombre: 'Dos', email: 'dos@example.com', estado: 'aprobado' });
+  const html = await (await fetch(`${ctx.url}/admin?estado=aprobado`, { headers: h })).text();
+  assert.match(html, /📨 Recordar a todos que agenden \(2\)/);
+  const r = await fetch(`${ctx.url}/admin/recordar-agenda`, { method: 'POST', headers: h, redirect: 'manual' });
+  assert.match(r.headers.get('location'), /recordados=2/);
+});

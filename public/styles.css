@@ -489,3 +489,4 @@ form.mover-papelera { margin: 6px 0 10px; }
 /* Aviso cuando los correos no están saliendo */
 .falla-correo { margin-top: 12px; }
 .falla-correo small { display: block; margin-top: 4px; opacity: .8; }
+.recordar-filtrado { margin: 6px 0 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

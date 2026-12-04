@@ -551,6 +551,11 @@ function panel({ leads, todos, visitas, sinResultado = [], recordados = null, ho
         ${filtrando ? '<a class="boton chico" href="/admin#interesados">Limpiar</a>' : ''}
       </form>
       ${filtrando ? `<p class="nota">${leads.length} resultado(s)</p>` : ''}
+      ${
+        filtros.estado === 'aprobado' && esperando.length
+          ? `<form method="post" action="/admin/recordar-agenda" class="recordar-filtrado"><button class="boton primario">📨 Recordar a todos que agenden (${esperando.length})</button> <small class="nota">A quien ya se le recordó en las últimas 24 horas no se le vuelve a enviar.</small></form>`
+          : ''
+      }
       <div class="tabla-scroll"><table class="tabla tabla-movil"><thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Origen</th><th>Estado</th><th>Documentos</th><th></th></tr></thead><tbody>
       ${
         leads.length
