@@ -37,7 +37,7 @@ Lo que comparten:
 
 ## 3. Dónde vive
 
-- **Código**: repositorio de GitHub `Comercial-SDO-` (Node.js 22, Express, SQLite).
+- **Código**: Node.js 22, Express, SQLite. Lo que está en producción se publica desde el repositorio `csolisdeovando-create/sdo-plataforma`, carpeta `comercial-web/` (rama `main`). Este repositorio, `csolisdeovando-create/Comercial-SDO-`, es el historial del desarrollo de José y pasó a la cuenta de Cristián el 04-12-2026; los cambios nuevos van a `sdo-plataforma/comercial-web`.
 - **Servidor**: Render, servicio **sdo-comercial** (plan Starter con **disco persistente** en `/var/data`). Ahí están la base de datos y los documentos de los interesados: **nunca borrar el servicio ni el disco**.
 - **Publicación**: cada cambio que llega a la rama `main` se publica solo (1–2 minutos sin servicio). Si Render no lo toma: Deploys → **Manual Deploy → Deploy latest commit**.
 - **Correo**: Gmail de sdopropiedades@sdorent.cl con una *contraseña de aplicación* (variable `SMTP_PASS`).
@@ -68,7 +68,7 @@ Todas tienen un valor por defecto en `src/config.js`; el ejemplo completo está 
 ## 5. Conexiones externas
 
 - **WhatsApp (Meta)**: pendiente. Pasos: crear la app en developers.facebook.com con la cuenta comercial de sdopropiedades, agregar el número, generar un token permanente (usuario del sistema) y configurar el webhook `https://sdo-comercial.onrender.com/webhook/whatsapp` con el campo **messages**. Las 4 claves van en Render.
-- **Panel Operativo (Cristian)**: lee `/api/indicadores` con `INDICADORES_TOKEN`. La copia cada 2 horas a ese panel es una tarea programada de Claude en la cuenta de José: si se deja de usar, debe recrearse en la cuenta de quien administre el panel.
+- **Panel Operativo (Cristian)**: lee `/api/indicadores` con `INDICADORES_TOKEN`. La copia cada 2 horas a ese panel es la tarea programada de Claude «Portal comercial → Operativo» en la cuenta de Cristián (entorno SDO). El token no va en la tarea: está guardado como secreto de red del entorno para el host `sdo-comercial.onrender.com`. Si se cambia `INDICADORES_TOKEN` en Render, hay que actualizar ese secreto. La tarea original de la cuenta de José queda sin efecto y puede borrarse.
 - **Breal**: no hay escritura automática. El equipo registra las visitas en Breal y marca la casilla «Registrado en Breal».
 
 ## 6. Cómo hacer un cambio
