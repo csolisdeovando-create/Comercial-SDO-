@@ -37,7 +37,7 @@ Lo que comparten:
 
 ## 3. Dónde vive
 
-- **Código**: repositorio de GitHub `csolisdeovando-create/Comercial-SDO-` (Node.js 22, Express, SQLite), en la cuenta de Cristián desde el 04-12-2026 (antes en la de José; la dirección antigua redirige).
+- **Código**: Node.js 22, Express, SQLite. Lo que está en producción se publica desde el repositorio `csolisdeovando-create/sdo-plataforma`, carpeta `comercial-web/` (rama `main`). Este repositorio, `csolisdeovando-create/Comercial-SDO-`, es el historial del desarrollo de José y pasó a la cuenta de Cristián el 04-12-2026; los cambios nuevos van a `sdo-plataforma/comercial-web`.
 - **Servidor**: Render, servicio **sdo-comercial** (plan Starter con **disco persistente** en `/var/data`). Ahí están la base de datos y los documentos de los interesados: **nunca borrar el servicio ni el disco**.
 - **Publicación**: cada cambio que llega a la rama `main` se publica solo (1–2 minutos sin servicio). Si Render no lo toma: Deploys → **Manual Deploy → Deploy latest commit**.
 - **Correo**: Gmail de sdopropiedades@sdorent.cl con una *contraseña de aplicación* (variable `SMTP_PASS`).
