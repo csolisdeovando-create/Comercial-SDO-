@@ -166,7 +166,7 @@ function formularioCompra({ lead, valores = {}, errores = [], propiedades = [], 
         <p class="nota centrado" id="estado-envio" hidden>Subiendo documentos… no cierres esta página.</p>
       </form>
     </section>`,
-    { empresa: config.venta.empresa, scripts: ['/static/postular.js'], marca: 'capital' }
+    { empresa: config.venta.empresa, scripts: ['/static/postular.js'], marca: 'capital', gtm: config.gtmId }
   );
 }
 
