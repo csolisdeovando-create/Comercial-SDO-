@@ -117,6 +117,8 @@ function cargarConfig(env = process.env) {
     },
     // Clave para leer los indicadores en JSON desde otro sistema (panel de Cristian). Vacía = desactivado.
     indicadoresToken: env.INDICADORES_TOKEN || '',
+    // Etiqueta de Google (Tag Manager) en las páginas públicas: formularios y calendario. GTM_ID vacío = desactivada.
+    gtmId: ((id) => (/^GTM-[A-Z0-9]+$/.test(id) ? id : ''))(String(env.GTM_ID ?? 'GTM-NFFNVQ3X').trim()),
 
     archivos: {
       maxMB: Number(env.ARCHIVO_MAX_MB || 50),

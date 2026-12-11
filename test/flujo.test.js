@@ -1843,3 +1843,20 @@ test('filtro «Aprobado (esperando agenda)»: muestra el botón para recordar a 
   const r = await fetch(`${ctx.url}/admin/recordar-agenda`, { method: 'POST', headers: h, redirect: 'manual' });
   assert.match(r.headers.get('location'), /recordados=2/);
 });
+
+test('etiqueta de Google: solo en las páginas públicas, nunca en el panel', async (t) => {
+  const ctx = await preparar();
+  t.after(() => ctx.server.close());
+  const etiqueta = 'googletagmanager.com/gtm.js?id=GTM-NFFNVQ3X';
+  for (const ruta of ['/postular', '/comprar']) {
+    const html = await (await fetch(`${ctx.url}${ruta}`)).text();
+    assert.ok(html.includes(etiqueta), `falta en ${ruta}`);
+    assert.strictEqual(html.split('googletagmanager.com').length - 1, 1, `más de una etiqueta en ${ruta}`);
+  }
+  const ingreso = await (await fetch(`${ctx.url}/ingresar`)).text();
+  assert.ok(!ingreso.includes('googletagmanager'));
+
+  const sinEtiqueta = await preparar({ GTM_ID: '' });
+  t.after(() => sinEtiqueta.server.close());
+  assert.ok(!(await (await fetch(`${sinEtiqueta.url}/postular`)).text()).includes('googletagmanager'));
+});

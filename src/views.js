@@ -10,7 +10,7 @@ const { fechaLegible } = require('./personas');
 const PLAZO_CORTO = { '5_dias': '5 días', '15_dias': '15 días', '1_mes': '1 mes', mas_1_mes: '+1 mes' };
 const { fechaLarga, horaTexto, describirBloque, sumarDias, horasDe, columnasSemana, textoDias, esSabado } = require('./agenda');
 
-function layout(titulo, cuerpo, { empresa = 'SDO Rent', scripts = [], ancho = '', nav = null, pie = true, marca = null, estadoCorreo = null } = {}) {
+function layout(titulo, cuerpo, { empresa = 'SDO Rent', scripts = [], ancho = '', nav = null, pie = true, marca = null, estadoCorreo = null, gtm = '' } = {}) {
   // Los correos están fallando (el último envío falló y no ha salido ninguno después)
   const fallaCorreo =
     nav && estadoCorreo?.ultimoError && (!estadoCorreo.ultimoOk || estadoCorreo.ultimoError > estadoCorreo.ultimoOk)
@@ -44,7 +44,13 @@ function layout(titulo, cuerpo, { empresa = 'SDO Rent', scripts = [], ancho = ''
   return `<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+${gtm ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${gtm}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+` : ''}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
@@ -253,7 +259,7 @@ function formularioPostulacion({ lead, valores = {}, errores = [], config }) {
         <p class="nota centrado" id="estado-envio" hidden>Subiendo documentos… no cierres esta página.</p>
       </form>
     </section>`,
-    { empresa: config.empresa.nombre, scripts: ['/static/postular.js'] }
+    { empresa: config.empresa.nombre, scripts: ['/static/postular.js'], gtm: config.gtmId }
   );
 }
 
@@ -316,7 +322,7 @@ function calendario({ lead, cal, visita, error, config }) {
         <button type="submit" class="boton primario grande">Confirmar visita</button>
       </form>
     </section>`,
-    { empresa: config.empresa.nombre, scripts: ['/static/agenda.js'], ancho: 'ancho' }
+    { empresa: config.empresa.nombre, scripts: ['/static/agenda.js'], ancho: 'ancho', gtm: config.gtmId }
   );
 }
 
@@ -828,8 +834,8 @@ function formularioDatos({ lead, valores: v, errores = [], config }) {
       </form>
     </section>`,
     lead.negocio === 'venta'
-      ? { empresa: config.venta.empresa, scripts: ['/static/postular.js'], marca: 'capital' }
-      : { empresa: config.empresa.nombre, scripts: ['/static/postular.js'] }
+      ? { empresa: config.venta.empresa, scripts: ['/static/postular.js'], marca: 'capital', gtm: config.gtmId }
+      : { empresa: config.empresa.nombre, scripts: ['/static/postular.js'], gtm: config.gtmId }
   );
 }
 
