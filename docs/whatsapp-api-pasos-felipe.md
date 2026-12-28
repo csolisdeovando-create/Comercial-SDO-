@@ -68,17 +68,6 @@ Dale a Cristián, por teléfono o pegándolos tú en Render:
 
 Render: dashboard.render.com → servicio **sdo-comercial** → **Environment** → agregar las tres → **Save**. El servicio se reinicia solo en un minuto y desde ahí el sistema responde.
 
-## Paso 8 · Plantilla del código de verificación (se puede hacer el mismo día)
-
-El portal verifica el celular del interesado con un código de 6 dígitos antes de agendar una visita. Para mandarlo por WhatsApp hace falta una plantilla de **autenticación**, que Meta aprueba en minutos:
-
-1. **WhatsApp Manager → Plantillas de mensajes → Crear plantilla.**
-2. Categoría: **Autenticación**. Nombre: `codigo_verificacion`. Idioma: **Español**.
-3. Tipo de código: **Copiar código**. Marcar «Agregar recomendación de seguridad» si quieres. Vigencia: 10 minutos.
-4. Enviar a revisión. Cuando aparezca **Aprobada**, avisar a Cristián con el nombre exacto: va en Render como `WHATSAPP_PLANTILLA_CODIGO`.
-
-Meta no deja cambiar el texto de estas plantillas: el sistema solo pone el número. No hay que escribir nada más.
-
 ## Prueba
 
 Desde un celular distinto al del negocio, escribir al +56 9 6121 6962 un mensaje con un link de Mercado Libre. Debe llegar la bienvenida con tres botones. Si no llega nada, en developers.facebook.com → app → WhatsApp → Configuración se ve si el webhook está recibiendo; y Cristián revisa el registro del servidor.
@@ -87,4 +76,4 @@ Desde un celular distinto al del negocio, escribir al +56 9 6121 6962 un mensaje
 
 - Registrar el número directo en la API sin coexistencia (deja la app del celular sin servicio).
 - Mandar el token o la clave secreta por WhatsApp, correo o chat.
-- Crear plantillas de mensajes de marketing: no hacen falta. La única plantilla que sí hay que crear es la del paso 8.
+- Crear plantillas de mensajes todavía: no hacen falta para esta etapa.
