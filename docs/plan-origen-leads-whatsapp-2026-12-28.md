@@ -1,6 +1,6 @@
 # Saber por dónde llega cada lead, sin preguntarle al interesado
 
-**De:** Cristián · **Fecha:** 28-12-2026 · **Para:** Felipe (Meta), José y Bárbara (portales y panel)
+**De:** Cristián · **Fecha:** 28-12-2026 · **Para:** José y Bárbara (portales y panel). La conexión a Meta la hace Cristián.
 
 **Objetivo.** Que cada interesado quede registrado con su origen (Yapo, Portal Inmobiliario, Mercado Libre, Kutt, Instagram, portal SDO Rent) y su propiedad, **sin que tenga que pegar links ni responder de dónde viene**. El sistema lo saca del link con que llega: del mensaje de WhatsApp que genera el botón «Contactar» de cada portal, o del link de postulación propio de cada canal.
 
@@ -11,18 +11,17 @@
 ## Parte A · Cristián (hoy, 15 minutos)
 
 1. **Definir el número único de leads.** Es el **+56 9 6121 6962**, el celular de leads. Todo lo que sigue se hace con ese número. Ningún aviso puede mostrar otro.
-2. **Cargar la palabra de verificación en Render.** Inventa una palabra larga (30 letras y números al azar). En dashboard.render.com → servicio **sdo-comercial** → **Environment** → agregar `WHATSAPP_VERIFY_TOKEN` con esa palabra → **Save**. Pásasela a Felipe por teléfono: la necesita en el paso 5 de su guía.
-3. **Tener el celular de leads a mano el día que Felipe haga el paso 2 de su guía** (escanear un código QR desde la app WhatsApp Business de ese teléfono). Si el celular lo tienes tú, coordinen una videollamada de 10 minutos para ese paso.
-4. **Aprobar la publicación de la propuesta 114** (formulario sin link, dirección ni «¿Dónde viste el aviso?», más «Kutt» como canal). Hasta que esté publicada, el formulario sigue pidiendo esos datos.
+2. **Cargar la palabra de verificación en Render.** Inventa una palabra larga (30 letras y números al azar). En dashboard.render.com → servicio **sdo-comercial** → **Environment** → agregar `WHATSAPP_VERIFY_TOKEN` con esa palabra → **Save**. La vas a pegar en Meta en el paso 5 de la guía.
+3. **Aprobar la publicación de la propuesta 114** (formulario sin link, dirección ni «¿Dónde viste el aviso?», más «Kutt» como canal). Hasta que esté publicada, el formulario sigue pidiendo esos datos.
 
-## Parte B · Felipe (Meta, de 1 a 3 días por la verificación del negocio)
+## Parte B · Cristián (Meta, 1 hora de trabajo; la verificación del negocio tarda de 1 a 3 días)
 
-Seguir la guía **«Conectar el WhatsApp de SDO Rent a la API de Meta»** (`docs/whatsapp-api-pasos-felipe.md`), pasos 1 a 7, eligiendo **coexistencia** en el paso 2: el número sigue en la app del celular y además entra al sistema.
+Seguir la guía **«Conectar el WhatsApp de SDO Rent a la API de Meta»** (`docs/whatsapp-api-pasos-meta.md`), pasos 1 a 7, con el celular de leads a mano (el paso 2 escanea un código QR desde su app WhatsApp Business) y eligiendo **coexistencia**: el número sigue en la app del celular y además entra al sistema.
 
-Puntos donde parar y avisar a Cristián con captura:
-- Si Meta avisa que el número se va a desvincular de la app del celular o que se borra el historial (paso 2).
-- Si la opción de coexistencia no aparece: la alternativa es un proveedor autorizado (360dialog o Twilio) y hay que decidirlo antes de contratar.
-- Al terminar: entregar los **tres valores** (token permanente, ID del número, clave secreta de la app) **por teléfono o pegándolos él mismo en Render**. Nunca por WhatsApp, correo ni chat.
+Dónde parar y pedirme ayuda con una captura:
+- Si Meta avisa que el número se va a desvincular de la app del celular o que se borra el historial (paso 2). Ese es el camino sin coexistencia.
+- Si la opción de coexistencia no aparece: la alternativa es un proveedor autorizado (360dialog o Twilio), con costo mensual. Lo decidimos antes de contratar.
+- Los **tres valores** (token permanente, ID del número, clave secreta de la app) los pegas tú directo en Render. No los copies en ningún chat, tampoco conmigo.
 
 ## Parte C · José y Bárbara (portales y Kutt, 1 hora)
 
@@ -53,7 +52,7 @@ Cada WhatsApp que llegue con el link de un aviso:
 
 Cuando la API esté conectada, los pasos 2 y 3 los hace el sistema solo.
 
-## Parte E · Cristián, al recibir los tres valores de Felipe
+## Parte E · Cristián, con los tres valores de Meta
 
 1. **Avisar «publica el 114»** si aún no está publicada (para que la primera respuesta real ya sea la conversación con botones; la conversación en sí está publicada desde el 21-12).
 2. **Cargar en Render** → sdo-comercial → Environment: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET` → **Save**. El servicio se reinicia en un minuto.
